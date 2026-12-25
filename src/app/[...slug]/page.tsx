@@ -1,0 +1,290 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { sections, tools, staticPages, site } from "@/lib/site";
+import { articles, glossary, scientists, research, questions } from "@/lib/content";
+import { allRoutes } from "@/lib/routes";
+import {
+  DnaExplorer, CellExplorer, PeriodicTable, BrainExplorer, SolarSystem, TimelineTool, QuizTool,
+  UnitConverter, Punnett, GlossarySearch, ResearchExplorer, MolecularLibrary, QuestionExplorer,
+  NewsletterForm, ContactForm,
+} from "@/components/tools";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return allRoutes()
+    .filter((r) => r.path !== "/" && r.type !== "search" && r.type !== "admin")
+    .map((r) => ({ slug: r.path.replace(/^\/|\/$/g, "").split("/") }));
+}
+
+function routeOf(slug: string[]) { return "/" + slug.join("/") + "/"; }
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const path = routeOf(slug);
+  const r = allRoutes().find((x) => x.path === path);
+  if (!r) return {};
+  return {
+    title: r.title, description: r.desc,
+    alternates: { canonical: path },
+    robots: r.index ? { index: true, follow: true } : { index: false, follow: true },
+    openGraph: { title: r.title, description: r.desc, url: site.url + path, type: r.type === "article" ? "article" : "website", images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Science / DNA" }] },
+  };
+}
+
+function Crumb({ items }: { items: [string, string][] }) {
+  return (<nav className="crumb" aria-label="Breadcrumb">
+    <Link href="/">Home</Link>
+    {items.map(([label, href]) => <span key={href}> {"›"} <Link href={href}>{label}</Link></span>)}
+  </nav>);
+}
+
+function Schema({ data }: { data: object }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}
+
+const toolComponents: Record<string, () => React.ReactNode> = {
+  "dna-explorer": () => <DnaExplorer />, "cell-explorer": () => <CellExplorer />,
+  "periodic-table": () => <PeriodicTable />, "brain-explorer": () => <BrainExplorer />,
+  "solar-system-explorer": () => <SolarSystem />, "science-timeline": () => <TimelineTool />,
+  quiz: () => <QuizTool />, "unit-converter": () => <UnitConverter />,
+  "punnett-square": () => <Punnett />, "glossary-search": () => <GlossarySearch />,
+  "research-explorer": () => <ResearchExplorer />, "molecular-visual-library": () => <MolecularLibrary />,
+  "question-explorer": () => <QuestionExplorer />,
+};
+
+export default async function Page({ params }: { params: Promise<{ slug: string[] }> }) {
+  const { slug } = await params;
+  const path = routeOf(slug);
+
+  // Article template
+  const article = articles.find((a) => a.path === path);
+  if (article) {
+    const related = articles.filter((a) => a.slug !== article.slug && (a.category === article.category || a.subcategory === article.subcategory)).slice(0, 3);
+    const crumbs: [string, string][] = slug.slice(0, -1).map((part, i) => {
+      const p = "/" + slug.slice(0, i + 1).join("/") + "/";
+      const sec = sections.find((s) => s.slug === part);
+      const grp = sections.flatMap((s) => s.groups).find((g) => g.slug === part);
+      const sub = sections.flatMap((s) => s.groups.flatMap((g) => g.subs)).find((x) => x.slug === part);
+      return [sec?.name || grp?.name || sub?.name || part, p];
+    });
+    return (<div className="wrap">
+      <Crumb items={[...crumbs, [article.title, path]]} />
+      <Schema data={{ "@context": "https://schema.org", "@type": "Article", headline: article.title, description: article.dek, dateModified: article.updated, author: { "@type": "Organization", name: "Science / DNA Editorial Team" }, publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: site.url + "/logo-mark.png" } }, mainEntityOfPage: site.url + path }} />
+      <article className="prose" style={{ paddingBottom: 30 }}>
+        <p className="eyebrow">{article.category} · {article.subcategory}</p>
+        <h1>{article.title}</h1>
+        <p style={{ fontSize: "1.15rem" }}>{article.dek}</p>
+        <p className="muted">By <Link href="/authors/editorial-team/" style={{ color: "var(--cyan)" }}>Science / DNA Editorial Team</Link> · Updated {article.updated} · {article.minutes} min read · Difficulty: {article.difficulty}</p>
+        <div className="card"><h3>Key takeaways</h3><ul>{article.takeaways.map((t) => <li key={t}>{t}</li>)}</ul></div>
+        <nav aria-label="Table of contents" className="card" style={{ marginTop: 16 }}><h3>Contents</h3>
+          <ol>{article.sections.map((s, i) => <li key={s.heading}><a href={`#s${i}`}>{s.heading}</a></li>)}</ol></nav>
+        {article.sections.map((s, i) => (<section key={s.heading} id={`s${i}`}><h2>{s.heading}</h2>{s.body.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}</section>))}
+        <div className="card" style={{ marginTop: 24 }}><h3>Evidence quality</h3><p>{article.evidence}</p>
+          <h3>Limitations and unknowns</h3><p>{article.limitations}</p></div>
+        <h2>References and official sources</h2>
+        <ul>{article.references.map((r) => <li key={r.url}><a href={r.url} target="_blank" rel="noreferrer" style={{ color: "var(--cyan)" }}>{r.label}</a></li>)}</ul>
+        <p className="muted">Educational content only. Not medical advice, diagnosis or a recommendation to take any test.</p>
+        {related.length > 0 && (<><h2>Related reading</h2><div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))" }}>
+          {related.map((a) => <article key={a.slug} className="card"><span className="chip">{a.difficulty}</span><h3><Link href={a.path}>{a.title}</Link></h3><p className="muted">{a.dek}</p></article>)}
+        </div></>)}
+      </article>
+    </div>);
+  }
+
+  // Interactive lab index and tools
+  if (path === "/interactive-lab/") {
+    return (<div className="wrap"><Crumb items={[["Interactive Lab", path]]} />
+      <h1>Interactive Science Lab</h1>
+      <p style={{ maxWidth: "72ch" }}>Every tool below genuinely works in your browser: real data, real calculations, instant feedback. Nothing here collects genetic or health data.</p>
+      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(260px,1fr))", paddingBottom: 30 }}>
+        {tools.map((t) => <article key={t.slug} className="card"><h3><Link href={t.path}>{t.name}</Link></h3><p className="muted">{t.desc}</p></article>)}
+      </div></div>);
+  }
+  const tool = tools.find((t) => t.path === path);
+  if (tool) {
+    return (<div className="wrap"><Crumb items={[["Interactive Lab", "/interactive-lab/"], [tool.name, path]]} />
+      <h1>{tool.name}</h1><p style={{ maxWidth: "72ch" }}>{tool.desc}</p>
+      <div style={{ paddingBottom: 30 }}>{toolComponents[tool.slug]()}</div>
+      <h2>More tools</h2>
+      <p>{tools.filter((t) => t.slug !== tool.slug).map((t) => <span key={t.slug}><Link href={t.path} style={{ color: "var(--cyan)" }}>{t.name}</Link>{" · "}</span>)}</p>
+    </div>);
+  }
+
+  // Glossary index (PRD URL /glossary/)
+  if (path === "/glossary/") {
+    const sorted = [...glossary].sort((a, b) => a.term.localeCompare(b.term));
+    const cats = Array.from(new Set(sorted.map((g) => g.category))).sort()
+      .map((c) => [c, sorted.filter((g) => g.category === c).length] as const);
+    const letters = Array.from(new Set(sorted.map((g) => g.term[0].toUpperCase()))).sort();
+    return (<div className="wrap"><Crumb items={[["Explore", "/explore/"], ["Glossary", path]]} />
+      <Schema data={{ "@context": "https://schema.org", "@graph": [
+        { "@type": "CollectionPage", name: "Science Glossary", description: `Plain-language definitions of ${glossary.length} scientific terms.`, url: site.url + path, isPartOf: { "@type": "WebSite", name: site.name, url: site.url } },
+        { "@type": "DefinedTermSet", name: "Science / DNA Glossary", url: site.url + path, hasDefinedTerm: sorted.map((g) => ({ "@type": "DefinedTerm", name: g.term, description: g.definition, url: `${site.url}/glossary/${g.slug}/` })) },
+        { "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: site.url + "/" },
+          { "@type": "ListItem", position: 2, name: "Explore", item: site.url + "/explore/" },
+          { "@type": "ListItem", position: 3, name: "Glossary", item: site.url + path },
+        ] },
+      ] }} />
+      <p className="eyebrow">Reference · {glossary.length} terms · {cats.length} fields</p>
+      <h1>Science Glossary</h1>
+      <p style={{ fontSize: "1.12rem", maxWidth: "74ch" }}>Plain-language definitions for the words that science articles assume you already know. Every term below links to its own page with related concepts, so you can follow a chain from a single word, such as allele, up to the full picture of inheritance.</p>
+      <div className="prose">
+        <h2>How to use this glossary</h2>
+        <p>Browse alphabetically from A to Z, filter by field, or search by term name and definition text. Definitions are written for general readers first, then made precise: each one states what the thing is, where it acts, and why it matters. Where a word is used differently in everyday speech, the scientific meaning is the one defined here.</p>
+        <h2>What the fields cover</h2>
+        <p>{cats.map(([c, n]) => `${c} (${n} terms)`).join(", ")}. DNA and genetics terms explain how inherited information is stored, copied and read. Cell and molecular biology terms cover the machinery that does that reading. Human body, life science, chemistry and physics terms support the wider platform, from antibodies to atoms.</p>
+        <p>Definitions are educational summaries of established science, not medical advice. A definition of a genetic term cannot tell you anything about your own health, and this platform never collects genetic or health data. For personal questions, a qualified professional who knows your situation is the right source.</p>
+      </div>
+      <p>{letters.map((l) => <span key={l}><a href={`#letter-${l.toLowerCase()}`} style={{ color: "var(--cyan)", fontWeight: 700 }}>{l}</a>{" · "}</span>)}</p>
+      <div style={{ paddingBottom: 10 }}><GlossarySearch /></div>
+      <h2>Keep learning</h2>
+      <p style={{ paddingBottom: 30 }}>Start with <Link href="/dna-genetics/dna-basics/what-is-dna/" style={{ color: "var(--cyan)" }}>What Is DNA?</Link>, test ideas in the <Link href="/interactive-lab/" style={{ color: "var(--cyan)" }}>Interactive Science Lab</Link>, or use <Link href="/search/" style={{ color: "var(--cyan)" }}>site search</Link> to find articles, scientists and research that use these terms.</p>
+    </div>);
+  }
+
+  // Glossary term
+  const term = glossary.find((g) => `/glossary/${g.slug}/` === path);
+  if (term) {
+    return (<div className="wrap"><Crumb items={[["Explore", "/explore/"], ["Glossary", "/glossary/"], [term.term, path]]} />
+      <Schema data={{ "@context": "https://schema.org", "@type": "DefinedTerm", name: term.term, description: term.definition, url: site.url + path, inDefinedTermSet: site.url + "/glossary/" }} />
+      <p className="eyebrow">{term.category}</p><h1>{term.term}</h1>
+      <p style={{ fontSize: "1.15rem", maxWidth: "72ch" }}>{term.definition}</p>
+      {term.related.length > 0 && <p>Related: {term.related.map((r) => { const g = glossary.find((x) => x.term.toLowerCase() === r.toLowerCase() || x.slug === r); return g ? <span key={r}><Link href={`/glossary/${g.slug}/`} style={{ color: "var(--cyan)" }}>{g.term}</Link>{" · "}</span> : <span key={r}>{r} · </span>; })}</p>}
+      <p><Link className="btn-ghost" href="/glossary/">Browse all {glossary.length} glossary terms</Link></p>
+    </div>);
+  }
+
+  // Scientist profile
+  const sci = scientists.find((s) => `/scientists/${s.slug}/` === path);
+  if (sci) {
+    return (<div className="wrap"><Crumb items={[["Explore", "/explore/"], ["Scientists", "/explore/browse/scientists/"], [sci.name, path]]} />
+      <Schema data={{ "@context": "https://schema.org", "@type": "Person", name: sci.name, description: sci.knownFor, jobTitle: sci.field }} />
+      <p className="eyebrow">{sci.field} · {sci.years}</p><h1>{sci.name}</h1>
+      <p style={{ fontSize: "1.15rem", maxWidth: "72ch" }}>{sci.knownFor}</p>
+      <div className="prose">{sci.bio.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}</div>
+      <h2>Key contributions</h2><ul>{sci.contributions.map((c) => <li key={c}>{c}</li>)}</ul>
+      <p className="muted">Profile based on widely documented public record. No invented credentials, awards or quotes.</p>
+      <h2>More scientists</h2>
+      <p>{scientists.filter((s) => s.slug !== sci.slug).map((s) => <span key={s.slug}><Link href={`/scientists/${s.slug}/`} style={{ color: "var(--cyan)" }}>{s.name}</Link>{" · "}</span>)}</p>
+    </div>);
+  }
+
+  // Research / discovery
+  const res = research.find((r) => `/research/${r.slug}/` === path);
+  if (res) {
+    return (<div className="wrap"><Crumb items={[["Discoveries", "/discoveries/"], [res.title, path]]} />
+      <p className="eyebrow">{res.field} · {res.type} · {res.date}</p><h1>{res.title}</h1>
+      <p style={{ fontSize: "1.15rem", maxWidth: "72ch" }}>{res.summary}</p>
+      <div className="prose">
+        <h2>Institution</h2><p>{res.institution}</p>
+        <h2>Methodology</h2><p>{res.methodology}</p>
+        <h2>Findings</h2><p>{res.findings}</p>
+        <h2>Limitations</h2><p>{res.limitations}</p>
+        <h2>What this does not prove</h2><p>{res.doesNotProve}</p>
+        <h2>Source</h2><p><a href={res.sourceUrl} target="_blank" rel="noreferrer" style={{ color: "var(--cyan)" }}>Official source</a>. Publication type: {res.type}. A press release is not peer review; type is labelled on every research item.</p>
+      </div></div>);
+  }
+
+  // Question
+  const ques = questions.find((q) => `/questions/${q.slug}/` === path);
+  if (ques) {
+    return (<div className="wrap"><Crumb items={[["Explore", "/explore/"], ["Questions", "/explore/reference/questions/"], [ques.q, path]]} />
+      <p className="eyebrow">{ques.topic}</p><h1>{ques.q}</h1>
+      <p style={{ fontSize: "1.15rem", maxWidth: "72ch" }}>{ques.short}</p>
+      <div className="prose">{ques.answer.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}</div>
+      <p><Link className="btn-ghost" href="/interactive-lab/question-explorer/">More questions</Link></p>
+    </div>);
+  }
+
+  // Author archive
+  if (path === "/authors/editorial-team/") {
+    return (<div className="wrap"><Crumb items={[["Explore", "/explore/"], ["Authors", "/explore/browse/authors/"], ["Editorial Team", path]]} />
+      <h1>Science / DNA Editorial Team</h1>
+      <p style={{ maxWidth: "72ch" }}>Articles are produced by the editorial team and checked against official and peer-reviewed sources. Named author profiles will replace this archive as the team page is finalised; no invented credentials are shown.</p>
+      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(270px,1fr))", paddingBottom: 30 }}>
+        {articles.map((a) => <article key={a.slug} className="card"><span className="chip">{a.category}</span><h3><Link href={a.path}>{a.title}</Link></h3><p className="muted">{a.dek}</p></article>)}
+      </div></div>);
+  }
+
+  // Static pages
+  const staticKey = slug.length === 1 ? slug[0] : "";
+  const sp = staticPages[staticKey];
+  if (sp) {
+    return (<div className="wrap"><Crumb items={[[sp.title, path]]} />
+      <h1>{sp.title}</h1>
+      <div className="prose">{sp.body.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}</div>
+      {staticKey === "newsletter" && <div style={{ maxWidth: 680, paddingBottom: 30 }}><NewsletterForm /></div>}
+      {staticKey === "contact" && <div style={{ paddingBottom: 30 }}><ContactForm /></div>}
+      {staticKey === "sitemap" && (
+        <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(280px,1fr))", paddingBottom: 30 }}>
+          {allRoutes().filter((r) => r.index).map((r) => <p key={r.path} style={{ margin: 0 }}><Link href={r.path}>{r.title}</Link><br /><span className="muted mono" style={{ fontSize: ".8rem" }}>{r.path}</span></p>)}
+        </div>)}
+    </div>);
+  }
+
+  // Section hub / group / subcategory
+  const sec = sections.find((s) => s.slug === slug[0]);
+  if (sec && slug.length === 1) {
+    const secArticles = articles.filter((a) => a.path.startsWith(`/${sec.slug}/`));
+    return (<div className="wrap"><Crumb items={[[sec.name, path]]} />
+      <p className="eyebrow" style={{ color: sec.hue }}>{sec.name}</p><h1>{sec.name}</h1>
+      <p style={{ fontSize: "1.12rem", maxWidth: "74ch" }}>{sec.desc}</p>
+      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(280px,1fr))" }}>
+        {sec.groups.map((g) => (<article key={g.slug} className="card" style={{ borderTop: `4px solid ${sec.hue}` }}>
+          <h3><Link href={`/${sec.slug}/${g.slug}/`}>{g.name}</Link></h3><p className="muted">{g.desc}</p>
+          <p>{g.subs.map((sub) => <span key={sub.slug}><Link href={`/${sec.slug}/${g.slug}/${sub.slug}/`} style={{ color: "var(--cyan)", fontSize: ".92rem" }}>{sub.name}</Link>{" · "}</span>)}</p>
+        </article>))}
+      </div>
+      {secArticles.length > 0 && (<section className="block"><h2>Guides in {sec.name}</h2>
+        <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(270px,1fr))", paddingBottom: 30 }}>
+          {secArticles.map((a) => <article key={a.slug} className="card"><span className="chip">{a.difficulty}</span><h3><Link href={a.path}>{a.title}</Link></h3><p className="muted">{a.dek}</p></article>)}
+        </div></section>)}
+      {sec.slug === "explore" && (<section className="block"><h2>Indexes</h2>
+        <p><Link href="/interactive-lab/" style={{ color: "var(--cyan)" }}>Interactive Lab</Link> · <Link href="/search/" style={{ color: "var(--cyan)" }}>Search</Link> · <Link href="/sitemap/" style={{ color: "var(--cyan)" }}>Sitemap</Link></p></section>)}
+    </div>);
+  }
+  const grp = sec?.groups.find((g) => g.slug === slug[1]);
+  if (sec && grp && slug.length === 2) {
+    const grpArticles = articles.filter((a) => a.path.startsWith(path));
+    return (<div className="wrap"><Crumb items={[[sec.name, `/${sec.slug}/`], [grp.name, path]]} />
+      <p className="eyebrow">{sec.name}</p><h1>{grp.name}</h1>
+      <p style={{ fontSize: "1.12rem", maxWidth: "74ch" }}>{grp.desc}</p>
+      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(270px,1fr))" }}>
+        {grp.subs.map((sub) => (<article key={sub.slug} className="card">
+          <h3><Link href={`${path}${sub.slug}/`}>{sub.name}</Link></h3><p className="muted">{sub.desc}</p>
+        </article>))}
+      </div>
+      {grpArticles.length > 0 && (<section className="block"><h2>Guides</h2>
+        <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(270px,1fr))", paddingBottom: 30 }}>
+          {grpArticles.map((a) => <article key={a.slug} className="card"><span className="chip">{a.difficulty}</span><h3><Link href={a.path}>{a.title}</Link></h3><p className="muted">{a.dek}</p></article>)}
+        </div></section>)}
+    </div>);
+  }
+  const sub = grp?.subs.find((x) => x.slug === slug[2]);
+  if (sec && grp && sub && slug.length === 3) {
+    const subArticles = articles.filter((a) => a.path.startsWith(path));
+    const relatedTerms = glossary.filter((g) => g.category.toLowerCase().includes(grp.name.split(" ")[0].toLowerCase())).slice(0, 6);
+    return (<div className="wrap"><Crumb items={[[sec.name, `/${sec.slug}/`], [grp.name, `/${sec.slug}/${grp.slug}/`], [sub.name, path]]} />
+      <p className="eyebrow">{sec.name} · {grp.name}</p><h1>{sub.name}</h1>
+      <p style={{ fontSize: "1.12rem", maxWidth: "74ch" }}>{sub.desc}</p>
+      <div className="prose">
+        <h2>What this topic covers</h2>
+        <p>{sub.desc} This hub collects our guides, definitions and interactive tools for {sub.name.toLowerCase()} within {grp.name.toLowerCase()}, written for readers from beginner to advanced level. Established knowledge is separated from emerging research, and every guide states its evidence quality and limitations.</p>
+        <h2>How to learn it well</h2>
+        <p>Start with the beginner guides below, check unfamiliar words in the glossary, then use the interactive lab to test the ideas yourself. Where a claim matters, follow the official source links inside each article rather than trusting a summary, including ours.</p>
+      </div>
+      {subArticles.length > 0 ? (<><h2>Guides</h2><div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(270px,1fr))" }}>
+        {subArticles.map((a) => <article key={a.slug} className="card"><span className="chip">{a.difficulty}</span><h3><Link href={a.path}>{a.title}</Link></h3><p className="muted">{a.dek}</p></article>)}
+      </div></>) : (<div className="card"><h3>Guides in preparation</h3><p className="muted">Full guides for {sub.name} are in editorial preparation. This hub is kept out of search indexes until substantive guides are published, rather than padded with thin filler. Meanwhile, explore the parent topic and related tools.</p>
+        <p><Link href={`/${sec.slug}/${grp.slug}/`} style={{ color: "var(--cyan)" }}>All {grp.name}</Link> · <Link href="/interactive-lab/" style={{ color: "var(--cyan)" }}>Interactive Lab</Link> · <Link href="/search/" style={{ color: "var(--cyan)" }}>Search</Link></p></div>)}
+      {relatedTerms.length > 0 && <p style={{ paddingBottom: 30 }}>Key terms: {relatedTerms.map((g) => <span key={g.slug}><Link href={`/glossary/${g.slug}/`} style={{ color: "var(--cyan)" }}>{g.term}</Link>{" · "}</span>)}</p>}
+      <h2>Related topics</h2>
+      <p style={{ paddingBottom: 30 }}>{grp.subs.filter((x) => x.slug !== sub.slug).map((x) => <span key={x.slug}><Link href={`/${sec.slug}/${grp.slug}/${x.slug}/`} style={{ color: "var(--cyan)" }}>{x.name}</Link>{" · "}</span>)}</p>
+    </div>);
+  }
+
+  notFound();
+}

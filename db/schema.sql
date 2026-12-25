@@ -1,0 +1,26 @@
+-- Science / DNA PostgreSQL schema (CMS). Apply with psql "$DATABASE_URL" -f db/schema.sql
+-- Content currently ships from the structured content layer (src/lib). This schema
+-- is the persistence target once DATABASE_URL and auth are connected.
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE EXTENSION IF NOT EXISTS citext;
+CREATE TYPE workflow_status AS ENUM ('draft','editorial_review','scientific_review','approved','scheduled','published','archived');
+CREATE TYPE user_role AS ENUM ('author','editor','scientific_reviewer','admin');
+CREATE TABLE users (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), email citext UNIQUE NOT NULL, display_name text NOT NULL, role user_role NOT NULL DEFAULT 'author', password_hash text, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE categories (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), slug text UNIQUE NOT NULL, name text NOT NULL, description text NOT NULL DEFAULT '', parent_id uuid REFERENCES categories(id), sort int NOT NULL DEFAULT 0);
+CREATE TABLE subcategories (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), category_id uuid NOT NULL REFERENCES categories(id), slug text NOT NULL, name text NOT NULL, description text NOT NULL DEFAULT '', UNIQUE(category_id, slug));
+CREATE TABLE tags (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), slug text UNIQUE NOT NULL, name text NOT NULL);
+CREATE TABLE authors (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid REFERENCES users(id), slug text UNIQUE NOT NULL, name text NOT NULL, bio text NOT NULL DEFAULT '', credentials text NOT NULL DEFAULT '');
+CREATE TABLE articles (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), slug text UNIQUE NOT NULL, path text UNIQUE NOT NULL, title text NOT NULL, dek text NOT NULL DEFAULT '', body jsonb NOT NULL DEFAULT '[]', difficulty text NOT NULL CHECK (difficulty IN ('Beginner','Intermediate','Advanced')), status workflow_status NOT NULL DEFAULT 'draft', author_id uuid REFERENCES authors(id), category_id uuid REFERENCES categories(id), subcategory_id uuid REFERENCES subcategories(id), seo_title text, seo_description text, canonical text, evidence_quality text NOT NULL DEFAULT '', limitations text NOT NULL DEFAULT '', published_at timestamptz, scheduled_at timestamptz, created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE article_tags (article_id uuid REFERENCES articles(id) ON DELETE CASCADE, tag_id uuid REFERENCES tags(id) ON DELETE CASCADE, PRIMARY KEY(article_id, tag_id));
+CREATE TABLE scientists (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), slug text UNIQUE NOT NULL, name text NOT NULL, years text NOT NULL DEFAULT '', field text NOT NULL DEFAULT '', known_for text NOT NULL DEFAULT '', bio jsonb NOT NULL DEFAULT '[]', contributions jsonb NOT NULL DEFAULT '[]');
+CREATE TABLE research_items (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), slug text UNIQUE NOT NULL, title text NOT NULL, institution text NOT NULL DEFAULT '', published_date date, pub_type text NOT NULL, field text NOT NULL DEFAULT '', summary text NOT NULL DEFAULT '', methodology text NOT NULL DEFAULT '', findings text NOT NULL DEFAULT '', limitations text NOT NULL DEFAULT '', does_not_prove text NOT NULL DEFAULT '', doi text, source_url text NOT NULL DEFAULT '');
+CREATE TABLE glossary_terms (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), slug text UNIQUE NOT NULL, term text NOT NULL, definition text NOT NULL, category text NOT NULL DEFAULT '', related text[] NOT NULL DEFAULT '{}');
+CREATE TABLE media (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), url text NOT NULL, alt text NOT NULL DEFAULT '', caption text NOT NULL DEFAULT '', credit text NOT NULL DEFAULT '', licence text NOT NULL DEFAULT '', created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE citations (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), article_id uuid REFERENCES articles(id) ON DELETE CASCADE, label text NOT NULL, url text NOT NULL, accessed_at date);
+CREATE TABLE reviews (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), article_id uuid NOT NULL REFERENCES articles(id) ON DELETE CASCADE, reviewer_id uuid NOT NULL REFERENCES users(id), kind text NOT NULL CHECK (kind IN ('editorial','scientific')), decision text NOT NULL, notes text NOT NULL DEFAULT '', completed_at timestamptz);
+CREATE TABLE revisions (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), article_id uuid NOT NULL REFERENCES articles(id) ON DELETE CASCADE, editor_id uuid REFERENCES users(id), snapshot jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE redirects (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), from_path text UNIQUE NOT NULL, to_path text NOT NULL, status int NOT NULL DEFAULT 301);
+CREATE TABLE newsletter_subscribers (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), email citext UNIQUE NOT NULL, status text NOT NULL DEFAULT 'pending', created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE interactive_tools (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), slug text UNIQUE NOT NULL, name text NOT NULL, description text NOT NULL DEFAULT '', config jsonb NOT NULL DEFAULT '{}', enabled boolean NOT NULL DEFAULT true);
+CREATE INDEX idx_articles_status ON articles(status);
+CREATE INDEX idx_articles_path ON articles(path);

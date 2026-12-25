@@ -1,0 +1,13 @@
+# Progress checklist: 12 phases
+- [x] 1 PRD and sitemap: taxonomy in src/lib/site.ts, route registry src/lib/routes.ts
+- [x] 2 Design system: deep navy, electric blue, cyan, controlled violet, reduced motion
+- [x] 3 Header, mega menus, 6-column footer, mobile nested menu, keyboard Escape, click and hover
+- [x] 4 Homepage 17 sections, asymmetrical editorial grids
+- [x] 5 Category architecture: 8 sections, 31 groups, 186 subcategory hubs (thin hubs noindex until guides publish)
+- [x] 6 CMS backend: structured content layer, PostgreSQL schema db/schema.sql, admin honest not-connected state
+- [x] 7 Interactive Lab: 13 working tools including complete 118-element periodic table
+- [x] 8 APIs: PubChem NIH dataset verified live; NASA, NCBI, PubMed, Ensembl, Europe PMC, ESA, USGS, NOAA planned, not claimed
+- [x] 9 SEO and content: 28 articles, 48 glossary terms with /glossary/ index (alphabetical, search and field filters), 12 scientists, 8 research, 20 timeline, 12 questions, sitemap, robots, RSS, schema
+- [x] 10 Animation: helix hero, floating labels, card motion, reduced-motion support
+- [x] 11 Responsive, security, performance: static generation, no secrets, no genetic or health data collection
+- [x] 12 Deployment: Vercel production live at https://science-dna-pi.vercel.app. GitHub repo created: https://github.com/infothetahirabbas-gith/science-dna (public, main).
