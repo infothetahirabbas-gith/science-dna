@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { sections, site, tools } from "@/lib/site";
+import { img, sectionImage } from "@/lib/images";
 
 const featured: Record<string, { title: string; path: string; desc: string }> = {
   science: { title: "Peer Review, Explained", path: "/science/scientific-methods/peer-review/peer-review-explained/", desc: "How scientists check each other's work." },
@@ -81,7 +82,8 @@ export function Header() {
               <h4><Link href={featured[active.slug].path} onClick={() => setOpen(null)}>{featured[active.slug].title}</Link></h4>
               <p className="muted" style={{ fontSize: ".9rem" }}>{featured[active.slug].desc}</p>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.svg" alt="" width={54} height={54} style={{ borderRadius: 12 }} />
+              <img src={img(sectionImage[active.slug]).url} alt={img(sectionImage[active.slug]).alt} className="mega-feature-img" loading="lazy" referrerPolicy="no-referrer" />
+              <p className="credit-line">{img(sectionImage[active.slug]).credit} · {img(sectionImage[active.slug]).license}</p>
               <p style={{ marginTop: 10 }}><Link href={`/${active.slug}/`} onClick={() => setOpen(null)} style={{ color: "var(--cyan)", fontWeight: 800 }}>Explore {active.name} →</Link></p>
             </div>
           </div>

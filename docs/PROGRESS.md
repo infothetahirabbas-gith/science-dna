@@ -11,3 +11,9 @@
 - [x] 10 Animation: helix hero, floating labels, card motion, reduced-motion support
 - [x] 11 Responsive, security, performance: static generation, no secrets, no genetic or health data collection
 - [x] 12 Deployment: Vercel production live at https://science-dna-pi.vercel.app. GitHub repo created: https://github.com/infothetahirabbas-gith/science-dna (public, main).
+
+## Perfection overhaul, 26 Dec 2026
+- [x] Images: 116-entry licensed image registry (115 unique URLs, Wikimedia Commons / NASA / NIH / USGS), credit, licence, source and alt on every image. Homepage 2 img tags to 86 img tags, 51 unique images.
+- [x] Rich image cards with gradient overlay, chips, hover lift, glow and zoom on homepage, hubs, articles, scientists, research and tools. Bento layouts, visual science gallery.
+- [x] Animation: canvas DNA helix with molecular particles, cinematic hero zoom, headline reveal, floating topic labels, marquee ribbon, animated counters (real site counts), scroll reveal, mega menu featured images. Reduced motion respected, lazy loading below fold.
+- [x] Build pass 368 static pages, QA: 362 pages, unique titles 362, broken links 0, missing alt 0, em dash 0.

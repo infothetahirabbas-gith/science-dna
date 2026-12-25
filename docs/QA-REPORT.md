@@ -15,3 +15,8 @@
 Brand name and domain, DATABASE_URL, auth provider, newsletter and contact providers, NASA_API_KEY, GA4 and Search Console.
 ## Next steps
 Verify pushed code on GitHub; connect database and providers; publish guides into noindex hubs in priority order; add GA4 and GSC once domain is final.
+
+## Perfection overhaul QA, 26 Dec 2026
+- Homepage img tags: 2 before, 86 after (51 unique). Image registry: 116 entries, 115 unique URLs, sample 25 of 25 HEAD 200.
+- Build: 368 static pages. QA script: builtHtmlPages 362, uniqueTitles 362, duplicateTitles 0, brokenInternalLinks 0, imagesMissingAlt 0, emDashInSource 0, emDashInHtml 0.
+- All images credited with licence and Wikimedia Commons source link. No press or reference images used.

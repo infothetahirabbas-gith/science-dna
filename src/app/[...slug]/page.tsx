@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { sections, tools, staticPages, site } from "@/lib/site";
 import { articles, glossary, scientists, research, questions } from "@/lib/content";
 import { allRoutes } from "@/lib/routes";
+import { Credit, ImageCard, Reveal, SciImg } from "@/components/visual";
+import { articleImage, hubImage, img, researchImage, scientistImage, sectionImage, toolImage } from "@/lib/images";
 import {
   DnaExplorer, CellExplorer, PeriodicTable, BrainExplorer, SolarSystem, TimelineTool, QuizTool,
   UnitConverter, Punnett, GlossarySearch, ResearchExplorer, MolecularLibrary, QuestionExplorer,
@@ -77,6 +79,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
         <h1>{article.title}</h1>
         <p style={{ fontSize: "1.15rem" }}>{article.dek}</p>
         <p className="muted">By <Link href="/authors/editorial-team/" style={{ color: "var(--cyan)" }}>Science / DNA Editorial Team</Link> · Updated {article.updated} · {article.minutes} min read · Difficulty: {article.difficulty}</p>
+        <figure className="articlehero"><SciImg img={img(articleImage[article.slug] || "lab")} eager /><Credit img={img(articleImage[article.slug] || "lab")} /></figure>
         <div className="card"><h3>Key takeaways</h3><ul>{article.takeaways.map((t) => <li key={t}>{t}</li>)}</ul></div>
         <nav aria-label="Table of contents" className="card" style={{ marginTop: 16 }}><h3>Contents</h3>
           <ol>{article.sections.map((s, i) => <li key={s.heading}><a href={`#s${i}`}>{s.heading}</a></li>)}</ol></nav>
@@ -87,7 +90,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
         <ul>{article.references.map((r) => <li key={r.url}><a href={r.url} target="_blank" rel="noreferrer" style={{ color: "var(--cyan)" }}>{r.label}</a></li>)}</ul>
         <p className="muted">Educational content only. Not medical advice, diagnosis or a recommendation to take any test.</p>
         {related.length > 0 && (<><h2>Related reading</h2><div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))" }}>
-          {related.map((a) => <article key={a.slug} className="card"><span className="chip">{a.difficulty}</span><h3><Link href={a.path}>{a.title}</Link></h3><p className="muted">{a.dek}</p></article>)}
+          {related.map((a) => <ImageCard key={a.slug} href={a.path} img={img(articleImage[a.slug] || "lab")} chips={[a.difficulty, `${a.minutes} min`]} title={a.title} desc={a.dek} />)}
         </div></>)}
       </article>
     </div>);
@@ -99,7 +102,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
       <h1>Interactive Science Lab</h1>
       <p style={{ maxWidth: "72ch" }}>Every tool below genuinely works in your browser: real data, real calculations, instant feedback. Nothing here collects genetic or health data.</p>
       <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(260px,1fr))", paddingBottom: 30 }}>
-        {tools.map((t) => <article key={t.slug} className="card"><h3><Link href={t.path}>{t.name}</Link></h3><p className="muted">{t.desc}</p></article>)}
+        {tools.map((t) => <ImageCard key={t.slug} href={t.path} img={img(toolImage[t.slug] || "lab")} chips={["Working tool"]} title={t.name} desc={t.desc} />)}
       </div></div>);
   }
   const tool = tools.find((t) => t.path === path);
@@ -163,6 +166,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
     return (<div className="wrap"><Crumb items={[["Explore", "/explore/"], ["Scientists", "/explore/browse/scientists/"], [sci.name, path]]} />
       <Schema data={{ "@context": "https://schema.org", "@type": "Person", name: sci.name, description: sci.knownFor, jobTitle: sci.field }} />
       <p className="eyebrow">{sci.field} · {sci.years}</p><h1>{sci.name}</h1>
+      <figure className="articlehero" style={{ maxWidth: 520 }}><SciImg img={img(scientistImage[sci.slug] || "lab")} eager /><Credit img={img(scientistImage[sci.slug] || "lab")} /></figure>
       <p style={{ fontSize: "1.15rem", maxWidth: "72ch" }}>{sci.knownFor}</p>
       <div className="prose">{sci.bio.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}</div>
       <h2>Key contributions</h2><ul>{sci.contributions.map((c) => <li key={c}>{c}</li>)}</ul>
@@ -177,6 +181,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
   if (res) {
     return (<div className="wrap"><Crumb items={[["Discoveries", "/discoveries/"], [res.title, path]]} />
       <p className="eyebrow">{res.field} · {res.type} · {res.date}</p><h1>{res.title}</h1>
+      <figure className="articlehero"><SciImg img={img(researchImage[res.slug] || "lab")} eager /><Credit img={img(researchImage[res.slug] || "lab")} /></figure>
       <p style={{ fontSize: "1.15rem", maxWidth: "72ch" }}>{res.summary}</p>
       <div className="prose">
         <h2>Institution</h2><p>{res.institution}</p>
@@ -205,7 +210,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
       <h1>Science / DNA Editorial Team</h1>
       <p style={{ maxWidth: "72ch" }}>Articles are produced by the editorial team and checked against official and peer-reviewed sources. Named author profiles will replace this archive as the team page is finalised; no invented credentials are shown.</p>
       <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(270px,1fr))", paddingBottom: 30 }}>
-        {articles.map((a) => <article key={a.slug} className="card"><span className="chip">{a.category}</span><h3><Link href={a.path}>{a.title}</Link></h3><p className="muted">{a.dek}</p></article>)}
+        {articles.map((a) => <ImageCard key={a.slug} href={a.path} img={img(articleImage[a.slug] || "lab")} chips={[a.category, a.difficulty]} title={a.title} desc={a.dek} />)}
       </div></div>);
   }
 
@@ -230,17 +235,18 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
   if (sec && slug.length === 1) {
     const secArticles = articles.filter((a) => a.path.startsWith(`/${sec.slug}/`));
     return (<div className="wrap"><Crumb items={[[sec.name, path]]} />
-      <p className="eyebrow" style={{ color: sec.hue }}>{sec.name}</p><h1>{sec.name}</h1>
-      <p style={{ fontSize: "1.12rem", maxWidth: "74ch" }}>{sec.desc}</p>
+      <section className="hubhero"><SciImg img={img(sectionImage[sec.slug])} eager />
+        <div className="hubhero-inner"><p className="eyebrow" style={{ color: sec.hue }}>{sec.name}</p><h1>{sec.name}</h1>
+        <p style={{ fontSize: "1.12rem" }}>{sec.desc}</p>
+        <Credit img={img(sectionImage[sec.slug])} /></div>
+      </section>
+      <div style={{ height: 26 }} />
       <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(280px,1fr))" }}>
-        {sec.groups.map((g) => (<article key={g.slug} className="card" style={{ borderTop: `4px solid ${sec.hue}` }}>
-          <h3><Link href={`/${sec.slug}/${g.slug}/`}>{g.name}</Link></h3><p className="muted">{g.desc}</p>
-          <p>{g.subs.map((sub) => <span key={sub.slug}><Link href={`/${sec.slug}/${g.slug}/${sub.slug}/`} style={{ color: "var(--cyan)", fontSize: ".92rem" }}>{sub.name}</Link>{" · "}</span>)}</p>
-        </article>))}
+        {sec.groups.map((g, i) => (<Reveal key={g.slug} delay={(i % 3) * 90}><ImageCard href={`/${sec.slug}/${g.slug}/`} img={hubImage(sec.slug, g.name)} chips={[sec.name]} title={g.name} desc={g.desc} /></Reveal>))}
       </div>
       {secArticles.length > 0 && (<section className="block"><h2>Guides in {sec.name}</h2>
         <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(270px,1fr))", paddingBottom: 30 }}>
-          {secArticles.map((a) => <article key={a.slug} className="card"><span className="chip">{a.difficulty}</span><h3><Link href={a.path}>{a.title}</Link></h3><p className="muted">{a.dek}</p></article>)}
+          {secArticles.map((a) => <ImageCard key={a.slug} href={a.path} img={img(articleImage[a.slug] || "lab")} chips={[a.difficulty]} title={a.title} desc={a.dek} />)}
         </div></section>)}
       {sec.slug === "explore" && (<section className="block"><h2>Indexes</h2>
         <p><Link href="/interactive-lab/" style={{ color: "var(--cyan)" }}>Interactive Lab</Link> · <Link href="/search/" style={{ color: "var(--cyan)" }}>Search</Link> · <Link href="/sitemap/" style={{ color: "var(--cyan)" }}>Sitemap</Link></p></section>)}
@@ -250,16 +256,17 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
   if (sec && grp && slug.length === 2) {
     const grpArticles = articles.filter((a) => a.path.startsWith(path));
     return (<div className="wrap"><Crumb items={[[sec.name, `/${sec.slug}/`], [grp.name, path]]} />
-      <p className="eyebrow">{sec.name}</p><h1>{grp.name}</h1>
-      <p style={{ fontSize: "1.12rem", maxWidth: "74ch" }}>{grp.desc}</p>
+      <section className="hubhero"><SciImg img={hubImage(sec.slug, grp.name)} eager />
+        <div className="hubhero-inner"><p className="eyebrow">{sec.name}</p><h1>{grp.name}</h1>
+        <p style={{ fontSize: "1.12rem" }}>{grp.desc}</p><Credit img={hubImage(sec.slug, grp.name)} /></div>
+      </section>
+      <div style={{ height: 26 }} />
       <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(270px,1fr))" }}>
-        {grp.subs.map((sub) => (<article key={sub.slug} className="card">
-          <h3><Link href={`${path}${sub.slug}/`}>{sub.name}</Link></h3><p className="muted">{sub.desc}</p>
-        </article>))}
+        {grp.subs.map((sub, i) => (<Reveal key={sub.slug} delay={(i % 3) * 80}><ImageCard href={`${path}${sub.slug}/`} img={hubImage(sec.slug, sub.name)} chips={[grp.name]} title={sub.name} desc={sub.desc} /></Reveal>))}
       </div>
       {grpArticles.length > 0 && (<section className="block"><h2>Guides</h2>
         <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(270px,1fr))", paddingBottom: 30 }}>
-          {grpArticles.map((a) => <article key={a.slug} className="card"><span className="chip">{a.difficulty}</span><h3><Link href={a.path}>{a.title}</Link></h3><p className="muted">{a.dek}</p></article>)}
+          {grpArticles.map((a) => <ImageCard key={a.slug} href={a.path} img={img(articleImage[a.slug] || "lab")} chips={[a.difficulty]} title={a.title} desc={a.dek} />)}
         </div></section>)}
     </div>);
   }
@@ -268,8 +275,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
     const subArticles = articles.filter((a) => a.path.startsWith(path));
     const relatedTerms = glossary.filter((g) => g.category.toLowerCase().includes(grp.name.split(" ")[0].toLowerCase())).slice(0, 6);
     return (<div className="wrap"><Crumb items={[[sec.name, `/${sec.slug}/`], [grp.name, `/${sec.slug}/${grp.slug}/`], [sub.name, path]]} />
-      <p className="eyebrow">{sec.name} · {grp.name}</p><h1>{sub.name}</h1>
-      <p style={{ fontSize: "1.12rem", maxWidth: "74ch" }}>{sub.desc}</p>
+      <section className="hubhero"><SciImg img={hubImage(sec.slug, sub.name)} eager />
+        <div className="hubhero-inner"><p className="eyebrow">{sec.name} · {grp.name}</p><h1>{sub.name}</h1>
+        <p style={{ fontSize: "1.12rem" }}>{sub.desc}</p><Credit img={hubImage(sec.slug, sub.name)} /></div>
+      </section>
       <div className="prose">
         <h2>What this topic covers</h2>
         <p>{sub.desc} This hub collects our guides, definitions and interactive tools for {sub.name.toLowerCase()} within {grp.name.toLowerCase()}, written for readers from beginner to advanced level. Established knowledge is separated from emerging research, and every guide states its evidence quality and limitations.</p>
@@ -277,7 +286,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
         <p>Start with the beginner guides below, check unfamiliar words in the glossary, then use the interactive lab to test the ideas yourself. Where a claim matters, follow the official source links inside each article rather than trusting a summary, including ours.</p>
       </div>
       {subArticles.length > 0 ? (<><h2>Guides</h2><div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(270px,1fr))" }}>
-        {subArticles.map((a) => <article key={a.slug} className="card"><span className="chip">{a.difficulty}</span><h3><Link href={a.path}>{a.title}</Link></h3><p className="muted">{a.dek}</p></article>)}
+        {subArticles.map((a) => <ImageCard key={a.slug} href={a.path} img={img(articleImage[a.slug] || "lab")} chips={[a.difficulty]} title={a.title} desc={a.dek} />)}
       </div></>) : (<div className="card"><h3>Guides in preparation</h3><p className="muted">Full guides for {sub.name} are in editorial preparation. This hub is kept out of search indexes until substantive guides are published, rather than padded with thin filler. Meanwhile, explore the parent topic and related tools.</p>
         <p><Link href={`/${sec.slug}/${grp.slug}/`} style={{ color: "var(--cyan)" }}>All {grp.name}</Link> · <Link href="/interactive-lab/" style={{ color: "var(--cyan)" }}>Interactive Lab</Link> · <Link href="/search/" style={{ color: "var(--cyan)" }}>Search</Link></p></div>)}
       {relatedTerms.length > 0 && <p style={{ paddingBottom: 30 }}>Key terms: {relatedTerms.map((g) => <span key={g.slug}><Link href={`/glossary/${g.slug}/`} style={{ color: "var(--cyan)" }}>{g.term}</Link>{" · "}</span>)}</p>}
