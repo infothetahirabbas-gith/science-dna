@@ -23,6 +23,7 @@ export default function Home() {
   const space = pick(["exoplanets-explained", "relativity-basics", "quantum-mechanics-basics"]);
   const how = pick(["dna-replication", "photosynthesis", "mitochondria"]);
   const guides = [...articles].sort((a, b) => a.minutes - b.minutes).slice(0, 6);
+  const latest = [...articles].sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 10);
   const hero = img("cells-fluorescence-microscopy");
   const marquee: [string, string][] = [
     ["DNA Basics", "/dna-genetics/dna-basics/"], ["CRISPR", "/dna-genetics/genetic-engineering/crispr/"],
@@ -51,7 +52,7 @@ export default function Home() {
               <Link className="btn-ghost" href="/interactive-lab/" style={{ background: "rgba(6,17,38,.6)" }}>Open Interactive Lab</Link>
             </p>
             <div className="counters">
-              <Counter value={362} label="Pages" />
+              <Counter value={372} label="Pages" />
               <Counter value={articles.length} label="Guides" />
               <Counter value={tools.length} label="Working tools" />
               <Counter value={glossary.length} label="Glossary terms" />
@@ -69,6 +70,14 @@ export default function Home() {
       </section>
 
       <Marquee items={marquee} />
+
+      {/* Latest articles: daily publishing */}
+      <section className="block">
+        <Head eyebrow="Latest articles" title="Fresh from the editorial desk" sub="New evidence-based guides published daily across every category, each with sources, limits and a credited thumbnail." />
+        <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(270px,1fr))" }}>
+          {latest.map((a, i) => <Reveal key={a.slug} delay={(i % 4) * 90}><ACard a={a} /></Reveal>)}
+        </div>
+      </section>
 
       {/* 2 Latest Discoveries */}
       <section className="block">

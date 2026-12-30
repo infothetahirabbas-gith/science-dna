@@ -10,7 +10,7 @@ for root, dirs, names in os.walk("."):
     dirs[:] = [d for d in dirs if d not in ("node_modules", ".next")]
     for n in names:
         p = os.path.join(root, n)[2:]
-        if p != MANIFEST:
+        if p != MANIFEST and p != "tsconfig.tsbuildinfo":
             files.append(p)
 for p in sorted(files):
     data = open(p, "rb").read()

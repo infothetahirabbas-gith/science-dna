@@ -17,3 +17,6 @@
 - [x] Rich image cards with gradient overlay, chips, hover lift, glow and zoom on homepage, hubs, articles, scientists, research and tools. Bento layouts, visual science gallery.
 - [x] Animation: canvas DNA helix with molecular particles, cinematic hero zoom, headline reveal, floating topic labels, marquee ribbon, animated counters (real site counts), scroll reveal, mega menu featured images. Reduced motion respected, lazy loading below fold.
 - [x] Build pass 368 static pages, QA: 362 pages, unique titles 362, broken links 0, missing alt 0, em dash 0.
+
+## Day 1 daily blog: 30 Dec 2026
+10 articles published (38 total), 8 categories + DNA and Science spotlight extras, 10 new licensed thumbnails (registry 126), FAQ schema, homepage latest section. QA: 372 pages, broken links 0, alt missing 0, duplicate titles 0, em dash 0.

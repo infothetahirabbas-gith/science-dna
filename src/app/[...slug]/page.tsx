@@ -27,11 +27,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const path = routeOf(slug);
   const r = allRoutes().find((x) => x.path === path);
   if (!r) return {};
+  const art = articles.find((a) => a.path === path);
+  const og = art ? img(articleImage[art.slug] || "lab") : null;
   return {
-    title: r.title, description: r.desc,
+    title: r.title, description: r.desc, keywords: art?.keywords,
     alternates: { canonical: path },
     robots: r.index ? { index: true, follow: true } : { index: false, follow: true },
-    openGraph: { title: r.title, description: r.desc, url: site.url + path, type: r.type === "article" ? "article" : "website", images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Science / DNA" }] },
+    openGraph: { title: r.title, description: r.desc, url: site.url + path, type: r.type === "article" ? "article" : "website", images: [og ? { url: og.url, width: 1280, height: 720, alt: og.alt } : { url: "/og-image.png", width: 1200, height: 630, alt: "Science / DNA" }] },
   };
 }
 
@@ -86,6 +88,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
         {article.sections.map((s, i) => (<section key={s.heading} id={`s${i}`}><h2>{s.heading}</h2>{s.body.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}</section>))}
         <div className="card" style={{ marginTop: 24 }}><h3>Evidence quality</h3><p>{article.evidence}</p>
           <h3>Limitations and unknowns</h3><p>{article.limitations}</p></div>
+        {article.faqs && article.faqs.length > 0 && (<>
+          <Schema data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: article.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
+          <h2>Frequently asked questions</h2>
+          {article.faqs.map((f) => (<div key={f.q}><h3>{f.q}</h3><p>{f.a}</p></div>))}
+        </>)}
         <h2>References and official sources</h2>
         <ul>{article.references.map((r) => <li key={r.url}><a href={r.url} target="_blank" rel="noreferrer" style={{ color: "var(--cyan)" }}>{r.label}</a></li>)}</ul>
         <p className="muted">Educational content only. Not medical advice, diagnosis or a recommendation to take any test.</p>
