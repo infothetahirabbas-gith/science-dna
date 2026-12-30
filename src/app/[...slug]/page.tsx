@@ -82,21 +82,29 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
         <p style={{ fontSize: "1.15rem" }}>{article.dek}</p>
         <p className="muted">By <Link href="/authors/editorial-team/" style={{ color: "var(--cyan)" }}>Science / DNA Editorial Team</Link> · Updated {article.updated} · {article.minutes} min read · Difficulty: {article.difficulty}</p>
         <figure className="articlehero"><SciImg img={img(articleImage[article.slug] || "lab")} eager /><Credit img={img(articleImage[article.slug] || "lab")} /></figure>
-        <div className="card"><h3>Key takeaways</h3><ul>{article.takeaways.map((t) => <li key={t}>{t}</li>)}</ul></div>
-        <nav aria-label="Table of contents" className="card" style={{ marginTop: 16 }}><h3>Contents</h3>
-          <ol>{article.sections.map((s, i) => <li key={s.heading}><a href={`#s${i}`}>{s.heading}</a></li>)}</ol></nav>
+        <div className="card"><h2 className="card-heading">Key takeaways</h2><ul>{article.takeaways.map((t) => <li key={t}>{t}</li>)}</ul></div>
+        <details className="card toc-details" style={{ marginTop: 16 }}>
+          <summary aria-label="Table of Contents, expand or collapse"><span>Table of Contents</span><span className="toc-arrow" aria-hidden="true"></span></summary>
+          <nav aria-label="Table of Contents"><ol>
+            {article.sections.map((s, i) => <li key={s.heading}><a href={`#s${i}`}>{s.heading}</a></li>)}
+            {article.faqs && article.faqs.length > 0 && (<li><a href="#faqs">Frequently asked questions</a>
+              <ul>{article.faqs.map((f, i) => <li key={f.q}><a href={`#faq-${i}`}>{f.q}</a></li>)}</ul></li>)}
+            <li><a href="#references">References and official sources</a></li>
+            {related.length > 0 && <li><a href="#related-reading">Related reading</a></li>}
+          </ol></nav>
+        </details>
         {article.sections.map((s, i) => (<section key={s.heading} id={`s${i}`}><h2>{s.heading}</h2>{s.body.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}</section>))}
-        <div className="card" style={{ marginTop: 24 }}><h3>Evidence quality</h3><p>{article.evidence}</p>
+        <div className="card" style={{ marginTop: 24 }}><h2 className="card-heading">Evidence quality</h2><p>{article.evidence}</p>
           <h3>Limitations and unknowns</h3><p>{article.limitations}</p></div>
         {article.faqs && article.faqs.length > 0 && (<>
           <Schema data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: article.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
-          <h2>Frequently asked questions</h2>
-          {article.faqs.map((f) => (<div key={f.q}><h3>{f.q}</h3><p>{f.a}</p></div>))}
+          <h2 id="faqs">Frequently asked questions</h2>
+          {article.faqs.map((f, i) => (<div key={f.q}><h3 id={`faq-${i}`}>{f.q}</h3><p>{f.a}</p></div>))}
         </>)}
-        <h2>References and official sources</h2>
+        <h2 id="references">References and official sources</h2>
         <ul>{article.references.map((r) => <li key={r.url}><a href={r.url} target="_blank" rel="noreferrer" style={{ color: "var(--cyan)" }}>{r.label}</a></li>)}</ul>
         <p className="muted">Educational content only. Not medical advice, diagnosis or a recommendation to take any test.</p>
-        {related.length > 0 && (<><h2>Related reading</h2><div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))" }}>
+        {related.length > 0 && (<><h2 id="related-reading">Related reading</h2><div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))" }}>
           {related.map((a) => <ImageCard key={a.slug} href={a.path} img={img(articleImage[a.slug] || "lab")} chips={[a.difficulty, `${a.minutes} min`]} title={a.title} desc={a.dek} />)}
         </div></>)}
       </article>

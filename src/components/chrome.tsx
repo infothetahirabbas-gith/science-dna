@@ -136,7 +136,7 @@ export function Footer() {
           </div>
           {footCols.map((c) => (
             <nav key={c.title} aria-label={c.title}>
-              <h4>{c.title}</h4>
+              <h2>{c.title}</h2>
               {c.links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
             </nav>
           ))}

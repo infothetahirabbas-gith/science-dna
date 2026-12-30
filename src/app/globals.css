@@ -66,7 +66,7 @@ nav.main>a:hover,nav.main .navbtn:hover{background:rgba(34,211,238,.12);color:#f
 /* footer */
 footer.site{margin-top:80px;border-top:1px solid var(--line);background:rgba(4,12,28,.9)}
 .footgrid{display:grid;grid-template-columns:1.5fr repeat(5,1fr);gap:26px;padding:52px 0 30px}
-.footgrid h4{margin:0 0 12px;font-size:.92rem;letter-spacing:.04em}
+.footgrid h2{margin:0 0 12px;font-size:.92rem;letter-spacing:.04em}
 .footgrid a{display:block;padding:4px 0;color:var(--muted);font-size:.92rem}
 @media(max-width:900px){.footgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.footgrid{grid-template-columns:1fr}}
@@ -145,3 +145,18 @@ table{border-collapse:collapse;width:100%} th,td{border:1px solid var(--line);pa
 .bento .span2 .imgcard-media{aspect-ratio:auto;flex:1;min-height:280px}
 @media(max-width:1020px){.hero-inner{grid-template-columns:1fr;padding:42px 30px}.helix-wrap{display:none}.gallery{grid-template-columns:repeat(2,1fr)}.bento{grid-template-columns:1fr 1fr}.counters{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.hero{min-height:0}.hero-inner{padding:36px 22px}.gallery{grid-template-columns:1fr 1fr;gap:10px}.bento{grid-template-columns:1fr}.hubhero-inner{padding:28px 22px 22px}.counters{gap:10px}.counter b{font-size:1.5rem}}
+/* Collapsible Table of Contents (Human-First prompt section 13) */
+html{scroll-padding-top:96px}
+.prose h2[id],.prose h3[id],.prose section[id]{scroll-margin-top:96px}
+.card-heading{font-size:1.12rem}
+.toc-details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font-weight:700;font-size:1.12rem;padding:4px 0;min-height:44px}
+.toc-details>summary::-webkit-details-marker{display:none}
+.toc-details>summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:4px}
+.toc-arrow{flex:none;width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s ease;margin-right:4px}
+.toc-details[open] .toc-arrow{transform:rotate(225deg)}
+.toc-details nav ol{margin:10px 0 0;padding-left:22px}
+.toc-details nav ul{margin:4px 0 8px;padding-left:18px}
+.toc-details nav li{margin:6px 0}
+.toc-details nav a{color:var(--muted)}
+.toc-details nav a:hover{color:var(--cyan)}
+@media(prefers-reduced-motion:reduce){.toc-arrow{transition:none}}
