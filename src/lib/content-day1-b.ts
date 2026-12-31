@@ -295,7 +295,7 @@ export const articlesDay1B: Article[] = [
         body: [
           "Transcription begins when the enzyme RNA polymerase, guided by transcription factors, binds to a promoter region near the start of a gene. The DNA double helix unwinds locally, and the polymerase builds an RNA strand whose sequence matches one DNA strand, using uracil in place of thymine. When the polymerase reaches termination signals, the new RNA molecule is released and the DNA rewinds. In bacteria this happens in the cell interior; in human and other eukaryotic cells it happens inside the nucleus.",
           "Whether transcription starts at all depends on more than the gene sequence. DNA is packaged with proteins into chromatin, and tightly packed regions are hard for the transcription machinery to reach. Chemical marks on DNA and its packaging proteins, studied under epigenetics, can make a gene more or less accessible without changing the sequence itself. Signals from hormones, nutrients and neighbouring cells feed into this system, which is how the environment influences expression without rewriting the genome."
-        ]
+        ],table:{"caption": "Gene expression at a glance", "headers": ["Step", "From", "To"], "rows": [["Transcription", "DNA", "Messenger RNA"], ["RNA processing", "Pre-messenger RNA", "Mature messenger RNA, introns removed"], ["Translation", "Messenger RNA", "A chain of amino acids that folds into a protein"]]}
       },
       {
         heading: "RNA processing and splicing",

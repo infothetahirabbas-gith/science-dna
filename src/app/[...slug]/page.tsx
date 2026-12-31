@@ -200,13 +200,44 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
       <p className="eyebrow">{res.field} · {res.type} · {res.date}</p><h1>{res.title}</h1>
       <figure className="articlehero"><SciImg img={img(researchImage[res.slug] || "lab")} eager /><Credit img={img(researchImage[res.slug] || "lab")} /></figure>
       <p style={{ fontSize: "1.15rem", maxWidth: "72ch" }}>{res.summary}</p>
+      <div className="table-wrap"><table><caption>{res.title}: at a glance</caption><thead><tr><th scope="col">Detail</th><th scope="col">Record</th></tr></thead><tbody>
+        <tr><th scope="row">Field</th><td>{res.field}</td></tr>
+        <tr><th scope="row">Year</th><td>{res.date}</td></tr>
+        <tr><th scope="row">Institution</th><td>{res.institution}</td></tr>
+        <tr><th scope="row">Publication type</th><td>{res.type}</td></tr>
+      </tbody></table></div>
+      <details className="card toc-details" style={{ marginTop: 16 }}>
+        <summary aria-label="Table of Contents, expand or collapse"><span>Table of Contents</span><span className="toc-arrow" aria-hidden="true"></span></summary>
+        <nav aria-label="Table of Contents"><ol>
+          <li><a href="#institution">Institution</a></li>
+          <li><a href="#methodology">Methodology</a></li>
+          <li><a href="#findings">Findings</a></li>
+          <li><a href="#limitations">Limitations</a></li>
+          <li><a href="#does-not-prove">What this does not prove</a></li>
+          <li><a href="#how-to-read">How to read this result</a></li>
+          <li><a href="#faqs">Frequently asked questions</a></li>
+          <li><a href="#source">Source</a></li>
+        </ol></nav>
+      </details>
       <div className="prose">
-        <h2>Institution</h2><p>{res.institution}</p>
-        <h2>Methodology</h2><p>{res.methodology}</p>
-        <h2>Findings</h2><p>{res.findings}</p>
-        <h2>Limitations</h2><p>{res.limitations}</p>
-        <h2>What this does not prove</h2><p>{res.doesNotProve}</p>
-        <h2>Source</h2><p><a href={res.sourceUrl} target="_blank" rel="noreferrer" style={{ color: "var(--cyan)" }}>Official source</a>. Publication type: {res.type}. A press release is not peer review; type is labelled on every research item.</p>
+        <h2 id="institution">Institution</h2><p>{res.institution}. Naming the institution matters because it tells you where the work was done, who funded and checked it, and where the original record can be found. A result from {res.date} also has to be read in its own time: methods, instruments and background knowledge have moved on since then, and later work may have refined or replaced parts of it.</p>
+        <h2 id="methodology">Methodology</h2><p>{res.methodology}</p><p>Method is the part readers skip and scientists read first. It sets the limits of what the result can mean: a measurement can only support claims as precise as the instrument, the sample and the controls behind it. When you compare this work with newer studies in {res.field.toLowerCase()}, compare the methods before you compare the headlines.</p>
+        <h2 id="findings">Findings</h2><p>{res.findings}</p>
+        <h2 id="limitations">Limitations</h2><p>{res.limitations}</p>
+        <h2 id="does-not-prove">What this does not prove</h2><p>{res.doesNotProve}</p>
+        <h2 id="how-to-read">How to read this result</h2><p>Read this page in three passes. First, the summary: what was claimed, in one sentence. Second, the methodology and findings together: whether the method could actually produce that claim. Third, the limitations: what the authors and later reviewers say the work cannot support. That order protects you from the two common errors, believing a headline the method cannot carry, and dismissing solid work because a later headline oversold it.</p><p>Publication type is part of the evidence. This item is labelled {res.type.toLowerCase()}. Peer-reviewed work has passed independent expert checks before publication. An institutional report is an official record from the organisation involved. A historical landmark is included because later science built on it, not because every detail still stands. None of these labels guarantees truth, and none makes a result worthless. They tell you how much independent checking stood behind the claim when it entered the record.</p>
+        <Schema data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [
+          { "@type": "Question", name: `What did ${res.title} find?`, acceptedAnswer: { "@type": "Answer", text: res.findings } },
+          { "@type": "Question", name: "How was this research done?", acceptedAnswer: { "@type": "Answer", text: res.methodology } },
+          { "@type": "Question", name: "What are the limitations of this result?", acceptedAnswer: { "@type": "Answer", text: res.limitations } },
+          { "@type": "Question", name: "What does this result not prove?", acceptedAnswer: { "@type": "Answer", text: res.doesNotProve } },
+        ] }} />
+        <h2 id="faqs">Frequently asked questions</h2>
+        <details className="faq-details" id="faq-0"><summary><span>What did {res.title} find?</span><span className="faq-icon" aria-hidden="true"></span></summary><p>{res.findings}</p></details>
+        <details className="faq-details" id="faq-1"><summary><span>How was this research done?</span><span className="faq-icon" aria-hidden="true"></span></summary><p>{res.methodology}</p></details>
+        <details className="faq-details" id="faq-2"><summary><span>What are the limitations of this result?</span><span className="faq-icon" aria-hidden="true"></span></summary><p>{res.limitations}</p></details>
+        <details className="faq-details" id="faq-3"><summary><span>What does this result not prove?</span><span className="faq-icon" aria-hidden="true"></span></summary><p>{res.doesNotProve}</p></details>
+        <h2 id="source">Source</h2><p><a href={res.sourceUrl} target="_blank" rel="noreferrer" style={{ color: "var(--cyan)" }}>Official source</a>. Publication type: {res.type}. A press release is not peer review; type is labelled on every research item. Checked against the official source for this page; if the source updates its record, the source wins.</p>
       </div></div>);
   }
 

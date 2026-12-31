@@ -32,7 +32,7 @@ export const articlesDay1A: Article[] = [
         body: [
           "Most geological action happens where plates meet. At divergent boundaries, plates move apart and new crust forms as magma rises and solidifies. The Mid-Atlantic Ridge is the classic example: the North American and Eurasian plates are separating there, and Iceland sits on top of the ridge, which is why it is volcanically active and slowly widening. Divergent boundaries on land can split continents apart, forming rift valleys that may eventually flood to become new oceans.",
           "At convergent boundaries, plates move toward each other. When an oceanic plate meets another plate, the denser oceanic plate usually sinks beneath the other in a process called subduction, creating deep ocean trenches, volcanic arcs and powerful earthquakes. When two continental plates collide, neither sinks easily, so the crust crumples and thickens instead, building mountain ranges such as the Himalayas, where the Indian plate continues to push into the Eurasian plate. At transform boundaries, plates slide sideways past each other, as along the San Andreas Fault in California, producing earthquakes but little volcanic activity.",
-        ],
+        ],table:{"caption": "The three kinds of plate boundary", "headers": ["Boundary", "Movement", "Typical features"], "rows": [["Divergent", "Plates move apart", "Mid-ocean ridges, new crust, rift valleys"], ["Convergent", "Plates move together", "Mountain ranges, subduction zones, deep earthquakes"], ["Transform", "Plates slide past each other", "Faults such as the San Andreas, shallow earthquakes"]]},
       },
       {
         heading: "How scientists know plates move",
@@ -220,7 +220,7 @@ export const articlesDay1A: Article[] = [
         body: [
           "One established role is digestion of material human enzymes cannot break down, especially certain fibres and resistant starches. Gut bacteria ferment these fibres and produce short-chain fatty acids such as butyrate, acetate and propionate. Butyrate is an important fuel for the cells lining the colon, and short-chain fatty acids also act as signals that influence immune and metabolic processes. This is a clear example of a genuine partnership: the microbes gain food and shelter, and the host gains chemicals it could not make alone.",
           "A second established role is protection. A dense, stable microbial community occupies space and resources that harmful microbes would otherwise use, an effect called colonisation resistance. Gut microbes also interact constantly with the immune system, helping it learn to tolerate harmless material such as food and resident microbes while still responding to genuine threats. Much of the immune system is associated with the gut, which reflects how important this border between the body and the outside world is.",
-        ],
+        ],table:{"caption": "Established roles of gut microbes", "headers": ["Role", "What it means for you"], "rows": [["Fermenting fibre", "Produces short-chain fatty acids that feed colon cells"], ["Making vitamins", "Contributes vitamin K and some B vitamins"], ["Training immunity", "Helps the immune system learn what to tolerate"], ["Resisting invaders", "Competes with harmful microbes for space and food"]]},
       },
       {
         heading: "How scientists study the microbiome",
