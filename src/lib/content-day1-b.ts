@@ -133,6 +133,20 @@ export const articlesDay1B: Article[] = [
           "Good notes record judgement, not just summary. For each paper, capture the question, the method in one line, the main result with its size and uncertainty, the authors' interpretation, the limitations, and your own verdict on how convincing the evidence is. Quote sparingly and always mark exact wording as a quotation with a page or section reference, so your later writing never confuses the authors' words with your own.",
           "Expect understanding to grow in layers. A first reading that yields the question and headline result is progress; methods and statistics become clearer with practice and with reading several papers on the same topic, where repeated designs and terms start to look familiar. If a paper remains opaque after a genuine second pass, set it aside, read a review, and return later. That cycle is how working scientists read too, even if they rarely advertise it."
         ]
+      },
+      {
+        heading: "Judging study design before believing results",
+        body: [
+          "The methods section tells you what kind of claim a paper can support. An experiment that randomly assigns participants to groups can support a causal conclusion far better than a survey that only observes who chose what. Observational studies are still valuable, especially where experiments would be unethical or impossible, but they leave room for confounding, where a third factor explains both the exposure and the outcome. When you read, name the design in plain words before you look at the headline result.",
+          "Sample size and who was included matter just as much. A small sample produces wide uncertainty, so a dramatic percentage can rest on very few events. Ask whether the people, animals or materials studied resemble the group the conclusion is applied to. A result in young healthy volunteers, one cell line or one country may not transfer unchanged to everyone else. Good papers state these limits themselves; if the discussion claims more than the sample allows, treat the extra claim as speculation.",
+        ],
+      },
+      {
+        heading: "Statistics without the fear: effect, uncertainty, replication",
+        body: [
+          "Three ideas unlock most results sections. The effect size says how large a difference is in real units, not just whether it exists. The confidence interval shows the range of values compatible with the data, so a wide interval means the estimate is imprecise even when it looks exciting. A p-value, by contrast, only addresses how surprising the data would be if there were truly no effect; it does not measure importance, truth or the chance that a treatment works.",
+          "Finally, place the paper in its literature. One study rarely settles a question, and early findings often shrink when larger teams repeat the work. Check whether the authors cite conflicting results fairly, whether the study was registered in advance where that is expected, and whether later reviews or replications exist. Reading one paper well means knowing what it adds to a body of evidence, not treating it as a verdict on its own.",
+        ],
       }
     ],
     references: [
@@ -303,6 +317,20 @@ export const articlesDay1B: Article[] = [
           "Cells regulate expression at many points, not only at transcription. Messenger RNA can be stored, degraded quickly, or blocked by small regulatory RNAs called microRNAs that bind to it and reduce protein production. Translation speed can vary, proteins can be chemically modified after they are made, moved to specific compartments, or tagged for destruction by the proteasome. Each layer gives the cell a way to respond on a different timescale, from seconds to days.",
           "Modern methods measure expression at large scale. RNA sequencing counts transcripts across the genome, and single-cell versions reveal differences between individual cells that bulk measurements average away. These are powerful established tools, but they measure RNA abundance, not protein activity directly, and results depend on sample quality and analysis choices. Emerging spatial methods add location information inside tissues; their promise is real, while standardised clinical use is still developing."
         ]
+      },
+      {
+        heading: "Measuring expression: from blots to single cells",
+        body: [
+          "Scientists measure gene expression by counting RNA or protein products. Older methods tested one gene at a time, while RNA sequencing reads millions of RNA fragments and estimates how active thousands of genes are in a sample. That power comes with caveats: sequencing counts are relative, samples mix many cell types together, and RNA abundance does not always predict protein abundance, because translation and protein breakdown add further control layers between message and final product.",
+          "Newer single-cell methods separate that mixture and profile expression cell by cell, revealing rare cell types that bulk samples hide. Spatial methods go further and keep information about where in a tissue each cell sat. These tools are established research methods and are entering clinical research, but a colourful expression map is still a measurement, not an explanation. Connecting an expression pattern to a cause requires perturbation experiments, not pattern alone.",
+        ],
+      },
+      {
+        heading: "When expression goes wrong, and what that does not mean",
+        body: [
+          "Many diseases involve expression changes rather than broken protein code. A growth-promoting gene may be switched on too strongly, a tumour-suppressor gene may be silenced by methylation, or a splicing error may produce a harmful protein version from a normal gene. Cancer biology uses expression patterns to classify tumours, and some targeted treatments work by blocking the product of an overactive gene. Each such claim rests on disease-specific evidence, not on the general idea of expression.",
+          "This is also where popular claims overreach. A test that reports expression levels does not by itself diagnose why you feel unwell, and products said to switch your genes on or off in a beneficial way need direct human evidence for the specific claim. Gene expression is real, dynamic and influenced by environment, but that flexibility is regulated by the cell. It is not a set of switches that a supplement can safely reprogramme at will.",
+        ],
       }
     ],
     references: [
@@ -362,7 +390,18 @@ export const articlesDay1B: Article[] = [
         body: [
           "Bacteria are generally measured in micrometres, thousandths of a millimetre, and can be seen with an ordinary light microscope. Viruses are generally measured in nanometres, millionths of a millimetre, and are typically far smaller than the cells they infect, which is why their detailed structure became clear only with electron microscopy. Size ranges overlap at the extremes, with some unusually large viruses and very small bacteria, so size alone is a guide rather than a definition.",
           "Structurally, a bacterium carries everything needed for independent life, including both DNA and RNA and the enzymes to copy and read them. A virus carries only one type of nucleic acid, DNA or RNA, plus a small set of proteins. Some viruses also infect bacteria themselves; these bacteriophages are among the most abundant biological entities on Earth and play major roles in ocean and soil ecosystems, a reminder that viruses are part of normal biology, not only agents of disease."
-        ]
+        ],
+        table: {
+          caption: "Viruses and bacteria compared",
+          headers: ["Feature", "Bacterium", "Virus"],
+          rows: [
+            ["What it is", "A complete living cell", "A particle of DNA or RNA in a protein coat"],
+            ["Typical size", "Micrometres, visible by light microscope", "Nanometres, needs electron microscopy for detail"],
+            ["Genetic material", "DNA, plus RNA and ribosomes", "DNA or RNA, never both as the genome"],
+            ["How it multiplies", "Divides by binary fission on its own", "Replicates only inside a host cell"],
+            ["Antibiotics", "Can work, by attacking bacterial machinery", "Do not work, viruses have no such machinery"],
+          ],
+        },
       },
       {
         heading: "How each one multiplies",
@@ -384,6 +423,20 @@ export const articlesDay1B: Article[] = [
           "Antibiotics work by attacking machinery that bacteria have and human cells do not, such as bacterial cell wall building, bacterial ribosomes or bacterial DNA copying. Viruses have none of these targets, so antibiotics do not act against viral infections. This is an established pharmacological fact and a central reason health authorities emphasise using antibiotics only when a bacterial infection is likely, since unnecessary use drives antibiotic resistance without benefit.",
           "For viruses, prevention and treatment rely on different tools. Vaccines train the immune system to recognise specific viruses or bacteria before natural infection, and a limited number of antiviral medicines target particular viral enzymes or steps in replication. This article is educational and cannot judge any individual illness: similar symptoms can have bacterial, viral or non-infectious causes, so diagnosis and treatment decisions belong with qualified clinicians who can examine the person and order tests."
         ]
+      },
+      {
+        heading: "Testing and identification: why the label changes the response",
+        body: [
+          "Because viruses and bacteria differ so fundamentally, laboratories detect them differently. Bacteria can often be grown in culture and tested against antibiotics to see which drugs stop them. Many viruses cannot be cultured routinely, so tests instead detect viral genetic material by PCR or viral proteins by antigen tests. A positive viral test therefore says nothing about whether an antibiotic would help, and a bacterial culture result cannot rule a virus in or out.",
+          "The distinction also shapes infection control. Some viruses survive well on surfaces, others mainly spread through the air, and bacterial spores can persist through conditions that inactivate most viruses. That is why cleaning, ventilation, isolation and food-safety advice differ by organism rather than following one universal rule. Public guidance from health agencies is written for specific pathogens, and copying advice from one infection to another is a common source of error.",
+        ],
+      },
+      {
+        heading: "Evolution and emergence: where new threats come from",
+        body: [
+          "Both bacteria and viruses evolve, but by different routes. Bacteria reproduce by dividing and can also swap genes sideways through plasmids and other mobile elements, which is one reason antibiotic resistance can spread between bacterial species. Viruses mutate when their genomes are copied inside host cells, and some, such as influenza viruses, can also reassort genome segments when two strains infect the same cell, producing abrupt new combinations.",
+          "New human infections often begin when a microbe from animals gains the ability to spread between people, a process called spillover. Surveillance programmes watch for these events in wildlife, livestock and patients, because early detection gives health systems time to respond. Not every spillover becomes a pandemic, and most do not. The honest position is that emergence is a recurring, documented risk that justifies monitoring, without predicting which specific virus will matter next.",
+        ],
       }
     ],
     references: [

@@ -120,6 +120,19 @@ export const articlesDay1A: Article[] = [
           "Both molecules are chains of units called nucleotides, and each nucleotide contains a sugar, a phosphate group and one of four bases. The first difference is the sugar. DNA uses deoxyribose, while RNA uses ribose, which carries an extra oxygen-containing group. That small chemical difference has a large practical consequence: RNA is more reactive and breaks down more easily, which suits a temporary working copy, while DNA is chemically more stable, which suits long-term storage.",
           "The second difference is one of the bases. DNA uses adenine, thymine, cytosine and guanine, shortened to A, T, C and G. RNA uses adenine, uracil, cytosine and guanine, so uracil (U) takes the place of thymine. The pairing rules are otherwise familiar: A pairs with T in DNA or with U in RNA, and C pairs with G. When a cell transcribes a gene, it builds an RNA strand whose sequence complements the DNA template, following those pairing rules.",
         ],
+        table: {
+          caption: "DNA and RNA compared at a glance",
+          headers: ["Feature", "DNA", "RNA"],
+          rows: [
+            ["Full name", "Deoxyribonucleic acid", "Ribonucleic acid"],
+            ["Sugar", "Deoxyribose", "Ribose, with an extra oxygen-containing group"],
+            ["Bases", "A, T, C and G (thymine)", "A, U, C and G (uracil replaces thymine)"],
+            ["Usual shape", "Double helix, two strands", "Usually one strand, often folded"],
+            ["Main job", "Long-term storage of inherited instructions", "Working copies that carry, read and regulate instructions"],
+            ["Stability", "Chemically stable, can last the life of the cell", "Shorter-lived, often minutes to hours"],
+            ["Where it works", "Mostly the nucleus, plus mitochondria", "Made in the nucleus, works mainly in the cytoplasm"],
+          ],
+        },
       },
       {
         heading: "Shape and stability",

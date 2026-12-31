@@ -29,11 +29,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!r) return {};
   const art = articles.find((a) => a.path === path);
   const og = art ? img(articleImage[art.slug] || "lab") : null;
+  const metaDesc = r.desc.length > 160 ? r.desc.slice(0, 157).replace(/\s+\S*$/, "") + "..." : r.desc;
   return {
-    title: r.title, description: r.desc, keywords: art?.keywords,
+    title: r.title, description: metaDesc, keywords: art?.keywords,
     alternates: { canonical: path },
     robots: r.index ? { index: true, follow: true } : { index: false, follow: true },
-    openGraph: { title: r.title, description: r.desc, url: site.url + path, type: r.type === "article" ? "article" : "website", images: [og ? { url: og.url, width: 1280, height: 720, alt: og.alt } : { url: "/og-image.png", width: 1200, height: 630, alt: "Science / DNA" }] },
+    openGraph: { title: r.title, description: metaDesc, url: site.url + path, type: r.type === "article" ? "article" : "website", images: [og ? { url: og.url, width: 1280, height: 720, alt: og.alt } : { url: "/og-image.png", width: 1200, height: 630, alt: "Science / DNA" }] },
   };
 }
 
@@ -75,6 +76,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
     });
     return (<div className="wrap">
       <Crumb items={[...crumbs, [article.title, path]]} />
+      <Schema data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: site.url + "/" }, ...[...crumbs, [article.title, path] as [string, string]].map(([name, href], i) => ({ "@type": "ListItem", position: i + 2, name, item: site.url + href }))] }} />
       <Schema data={{ "@context": "https://schema.org", "@type": "Article", headline: article.title, description: article.dek, dateModified: article.updated, author: { "@type": "Organization", name: "Science / DNA Editorial Team" }, publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: site.url + "/logo-mark.png" } }, mainEntityOfPage: site.url + path }} />
       <article className="prose" style={{ paddingBottom: 30 }}>
         <p className="eyebrow">{article.category} · {article.subcategory}</p>
@@ -93,13 +95,13 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
             {related.length > 0 && <li><a href="#related-reading">Related reading</a></li>}
           </ol></nav>
         </details>
-        {article.sections.map((s, i) => (<section key={s.heading} id={`s${i}`}><h2>{s.heading}</h2>{s.body.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}</section>))}
+        {article.sections.map((s, i) => (<section key={s.heading} id={`s${i}`}><h2>{s.heading}</h2>{s.body.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}{s.table && (<div className="table-wrap"><table><caption>{s.table.caption}</caption><thead><tr>{s.table.headers.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{s.table.rows.map((r) => <tr key={r[0]}>{r.map((c, j) => j === 0 ? <th key={c} scope="row">{c}</th> : <td key={c}>{c}</td>)}</tr>)}</tbody></table></div>)}</section>))}
         <div className="card" style={{ marginTop: 24 }}><h2 className="card-heading">Evidence quality</h2><p>{article.evidence}</p>
           <h3>Limitations and unknowns</h3><p>{article.limitations}</p></div>
         {article.faqs && article.faqs.length > 0 && (<>
           <Schema data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: article.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
           <h2 id="faqs">Frequently asked questions</h2>
-          {article.faqs.map((f, i) => (<div key={f.q}><h3 id={`faq-${i}`}>{f.q}</h3><p>{f.a}</p></div>))}
+          {article.faqs.map((f, i) => (<details key={f.q} id={`faq-${i}`} className="faq-details"><summary><span>{f.q}</span><span className="faq-icon" aria-hidden="true"></span></summary><p>{f.a}</p></details>))}
         </>)}
         <h2 id="references">References and official sources</h2>
         <ul>{article.references.map((r) => <li key={r.url}><a href={r.url} target="_blank" rel="noreferrer" style={{ color: "var(--cyan)" }}>{r.label}</a></li>)}</ul>
