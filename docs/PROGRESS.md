@@ -23,3 +23,6 @@
 
 ## Day 2 daily blog: 31 Dec 2026
 10 articles published (48 total), 8 categories + Human Body and Discoveries spotlight extras, 10 new licensed thumbnails (registry 137), research sheets docs/day2-research.md. QA: 382 pages, broken links 0, alt missing 0, duplicate titles 0, em dash 0. Plain-URL verified 10/10 HTTP 200 on science-dna-pi.vercel.app.
+
+## Day 3 daily blog: 1 Jan 2027
+10 articles published (58 total), 8 categories + Technology and Space spotlight extras, 10 new licensed thumbnails (registry 147, IMAGE_COUNT corrected from stale 126), research sheets docs/day3-research.md. QA: 392 pages, broken links 0, alt missing 0, duplicate titles 0, em dash 0.

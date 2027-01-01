@@ -5,5 +5,7 @@ import { articlesDay1A } from "./content-day1-a";
 import { articlesDay1B } from "./content-day1-b";
 import { articlesDay2A } from "./content-day2-a";
 import { articlesDay2B } from "./content-day2-b";
-export const articles = [...articlesDay2A, ...articlesDay2B, ...articlesDay1A, ...articlesDay1B, ...articles1, ...articles2];
+import { articlesDay3A } from "./content-day3-a";
+import { articlesDay3B } from "./content-day3-b";
+export const articles = [...articlesDay3A, ...articlesDay3B, ...articlesDay2A, ...articlesDay2B, ...articlesDay1A, ...articlesDay1B, ...articles1, ...articles2];
 export * from "./content-rest";
