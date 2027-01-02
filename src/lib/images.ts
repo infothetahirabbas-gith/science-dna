@@ -149,9 +149,14 @@ export const IMAGES: Record<string, Img> = {
   "day3-antique-telescope-quito": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Antique_Telescope_at_the_Quito_Astronomical_Observatory_002.JPG/1280px-Antique_Telescope_at_the_Quito_Astronomical_Observatory_002.JPG", alt: "Antique refracting telescope at Quito Astronomical Observatory in Ecuador", caption: "Antique telescope at the Quito Astronomical Observatory, Ecuador.", credit: "David Adam Kess", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Antique_Telescope_at_the_Quito_Astronomical_Observatory_002.JPG" },
   "day3-solar-panels-farm": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Photovoltaic_Panels_Reap_Solar_Energy_on_Farms_%2820240809-USDA-RD-DCK-0324%29.jpg/1280px-Photovoltaic_Panels_Reap_Solar_Energy_on_Farms_%2820240809-USDA-RD-DCK-0324%29.jpg", alt: "Rows of photovoltaic solar panels on farmland under a blue sky", caption: "Photovoltaic solar panels generating electricity on farmland.", credit: "USDAgov", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:Photovoltaic_Panels_Reap_Solar_Energy_on_Farms_(20240809-USDA-RD-DCK-0324).jpg" },
   "day3-iss-orbit": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/STS-134_International_Space_Station_after_undocking.jpg/1280px-STS-134_International_Space_Station_after_undocking.jpg", alt: "International Space Station in orbit photographed after Space Shuttle undocking in 2011", caption: "The International Space Station photographed from Space Shuttle Endeavour, 2011.", credit: "NASA", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:STS-134_International_Space_Station_after_undocking.jpg" },
+  "day4-mri-scanner": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Siemens_Magnetom_Aera_MRI_scanner.jpg/1280px-Siemens_Magnetom_Aera_MRI_scanner.jpg", alt: "Patient being positioned for an MRI scan in a Siemens MAGNETOM Aera scanner", caption: "A 1.5 tesla MRI scanner in clinical use.", credit: "Ptrump16", license: "CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Siemens_Magnetom_Aera_MRI_scanner.jpg" },
+  "day4-rainbow-alma": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Rainbow_Rising.jpg/1280px-Rainbow_Rising.jpg", alt: "Rainbow rising over the ALMA observatory support facility in Chile", caption: "A rainbow over the ALMA Operations Support Facility, Chile.", credit: "ESO/A. Silber", license: "CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:Rainbow_Rising.jpg" },
+  "day4-lavoisier-david": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/David_-_Portrait_of_Monsieur_Lavoisier_and_His_Wife.jpg/1280px-David_-_Portrait_of_Monsieur_Lavoisier_and_His_Wife.jpg", alt: "Portrait of Antoine Lavoisier with his wife Marie-Anne in his laboratory, painted by Jacques-Louis David", caption: "Antoine and Marie-Anne Lavoisier, painted by Jacques-Louis David in 1788.", credit: "Jacques-Louis David", license: "Public domain", source: "https://commons.wikimedia.org/wiki/File:David_-_Portrait_of_Monsieur_Lavoisier_and_His_Wife.jpg" },
+  "day4-students-studying": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Sias_Library_-_Students_Studying_2017.jpg/1280px-Sias_Library_-_Students_Studying_2017.jpg", alt: "Students studying at desks in a university library", caption: "Students studying in the Sias International University library, Henan, China, 2017.", credit: "Gary Todd", license: "CC0", source: "https://commons.wikimedia.org/wiki/File:Sias_Library_-_Students_Studying_2017.jpg" },
+  "day4-galileo-thermoscope": { url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Mus%C3%A9e_des_Arts_et_M%C3%A9tiers_thermoscope_de_galil%C3%A9e_1592.JPG/1280px-Mus%C3%A9e_des_Arts_et_M%C3%A9tiers_thermoscope_de_galil%C3%A9e_1592.JPG", alt: "Galileo style thermoscope with floating glass bulbs in a cylinder, Musee des Arts et Metiers, Paris", caption: "A Galileo thermoscope at the Musee des Arts et Metiers, Paris.", credit: "Chatsam", license: "CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_des_Arts_et_M%C3%A9tiers_thermoscope_de_galil%C3%A9e_1592.JPG" },
 };
 export const img = (key: string): Img => IMAGES[key] || IMAGES['dna-helix-labelled'];
-export const IMAGE_COUNT = 147;
+export const IMAGE_COUNT = 153;
 
 export const articleImage: Record<string, string> = {
   "what-is-dna": "dna-helix-labelled", "dna-structure-double-helix": "dna-helix-labelled",
@@ -183,6 +188,13 @@ export const articleImage: Record<string, string> = {
   "how-gps-works": "day3-gps-satellite", "solar-eclipses-explained": "day3-total-solar-eclipse",
   "spaced-repetition-science": "day3-forgetting-curve", "history-of-the-telescope": "day3-antique-telescope-quito",
   "how-solar-panels-work": "day3-solar-panels-farm", "international-space-station-explained": "day3-iss-orbit",
+  "telomeres-explained": "chromosomes-karyotype-bands", "polygenic-scores-explained": "genome-grch38-ideogram",
+  "how-blood-types-work": "red-blood-cells-microscope", "how-mri-scans-work": "day4-mri-scanner",
+  "how-ocean-tides-work": "ocean", "how-enzymes-work": "protein-structure",
+  "antimicrobial-resistance-explained": "bacteria-mrsa-sem", "how-carbon-dating-works": "fossil",
+  "how-auroras-form": "aurora", "how-rainbows-form": "day4-rainbow-alma",
+  "discovery-of-oxygen": "day4-lavoisier-david", "active-recall-retrieval-practice": "day4-students-studying",
+  "history-of-the-thermometer": "day4-galileo-thermoscope",
 };
 export const sectionImage: Record<string, string> = {
   science: "lab", "dna-genetics": "dna-sequencing-miseq", "human-body": "heart-model",

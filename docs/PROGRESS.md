@@ -26,3 +26,6 @@
 
 ## Day 3 daily blog: 1 Jan 2027
 10 articles published (58 total), 8 categories + Technology and Space spotlight extras, 10 new licensed thumbnails (registry 147, IMAGE_COUNT corrected from stale 126), research sheets docs/day3-research.md. QA: 392 pages, broken links 0, alt missing 0, duplicate titles 0, em dash 0.
+
+## Day 4 daily blog: 2 Jan 2027
+Morning batch of 10 published live (68 total) covering only 5 of 8 sections (Science x5, DNA & Genetics x2, Human Body, Technology, Space). Evening scheduled run completed the rotation instead of double-publishing: Discovery of Oxygen (Discoveries), Active Recall (Education), History of the Thermometer (Explore), total 71 articles, all 8 categories covered for the day. IMAGE_COUNT corrected 147 to 153 (3 new licensed thumbnails), rainbow duplicate reference removed, research sheets docs/day4-research.md. Morning batch body length 470-650 words flagged for legacy expansion, thinnest first.
